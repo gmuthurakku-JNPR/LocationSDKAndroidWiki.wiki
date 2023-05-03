@@ -5,7 +5,7 @@
 2. [System requirements](#system-requirements)   
 3. [Installation](#installation)
     - [Installation using Maven Central](#installation-using-maven-central)  
-    - [Installation - Manually using framework](#installation---manually-using-framework)
+    - [Installation - Manually using framework](#installation-using-maven-central)
 4. [Concepts](#concepts)
     1. [App Permissions](#app-permissions)
     1. [Access Token](#access-token)
@@ -79,14 +79,26 @@ and, Add the following to your app module build.gradle, this will take care of b
 ```groovy
 implementation 'com.mist:core-sdk-beta:3.0.1'
 ```
-##  Installation - Manually using the framework
-
-* For the latest SDK version, download the [MistSDK.framework](https://github.com/mistsys/mist-vble-ios-sdk/releases)           
-* Drag and drop the MistSDK.framework in the project file. 
-* In your Xcode project file add MistSDK.framework to Targets > General > Framework, Libraries and Embedded contents > select Embed and Sign.          
-* Add `__mport MistSDK__ in swift OR __#import <MistSDK/MistSDK.h>__ in Objective c . 
+Add `import com.mist.android.*;` to get started.
 
 
+## Installation - Manually using the framework
+While manually setting up SDK, include both 'Mist Core SDK' and 'DR SDK' in your application project.
+* Download 'mist-framework.aar' and 'mist-mobile.aar' from [SDK Releases](https://github.com/mistsys/mist-vble-android-sdk/tree/master/Library)
+* Add following to app/build.gradle in dependencies
+
+   ```groovy
+   implementation(name:'mist-framework', ext:'aar')
+   implementation(name:'mist-mobile', ext:'aar')
+   implementation fileTree(include: ['*.jar'], dir: 'libs')
+   ```
+* In project/build.gradle, add following in repositories, 
+
+   ```groovy
+   flatDir { dirs 'libs'}
+   ```
+* Add `import com.mist.android.*;` to get started.
+          
 # Concepts 
 #### Things needed to make SDK ready to work.
 There are some of the important steps to be configured initially to get started with an SDK
@@ -103,27 +115,24 @@ And the following are necessary on the need basis,
 
 ## App Permissions
 
-To proceed, our SDK gathers certain sensitive information, which is deemed necessary. For instance, the SDK leverages Bluetooth to scan for BLE devices. Therefore, it is crucial to provide sufficient permissions to begin. These permissions include:
-1. __Location Permission.__: 
-    1. Privacy - Location When in Use Usage Authorization.
-        - To listen for iBeacon and other location services in foreground.
-    1. Privacy - Location Always Usage Authorization.
-        - To listen for iBeacon and other location services even in background.
-2. *Bluetooth Permission*:
-    1. Privacy - Bluetooth Peripheral Usage Description.
-        - To listen and make use of Bluetooth in foreground.
-    1. Privacy - Bluetooth Always Usage Description.
-        - To listen and make use of Bluetooth in background.
-    
-To provide those permissions open ___info.plist___ in a source code mode and add the following snippet.
-```
-<key>NSLocationWhenInUseUsageDescription</key>
-<string> Mist wants to access the Location services </string> <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-<string> Mist wants to access the Location services in background </string> <key>NSBluetoothPeripheralUsageDescription</key>
-<string> Mist wants to access the Bluetooth </string> <key>NSBluetoothAlwaysUsageDescription</key>
-<string> Mist wants to access the Bluetooth in background </string>
-```
-Now we are done with adding permissions. So, the next step is to create an access token to enroll the organization to Mist Cloud.
+Mist SDK will require Bluetooth and location services to function on your device. Declare the following permission(s) in your application manifest file. For example:
+
+   ```xml
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_ADMIN" android:maxSdkVersion="30" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+   ```
+**ACCESS_BACKGROUND_LOCATION** and **FOREGROUND_SERVICE** permission is required when running the SDK  in background.
+
+Now we are done with adding permissions.The Next step is to create an access token to enroll the device to Mist Cloud.
 
 ## Access Token
 
