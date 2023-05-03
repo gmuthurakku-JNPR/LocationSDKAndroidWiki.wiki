@@ -245,11 +245,7 @@ As same as virtual beacons, we have options to edit and delete the zones.
 
 App wakeup refers to the act of bringing the app back to an active state when it enters the range of a registered beacon. This feature is primarily related to the app itself and not the SDK. However, you can initiate the SDK in the background when you receive the callback in the killed state and utilize it for analytics purposes instead of navigation or location.
 
-For wakeup we are using the [Apple CLBeaconRegion API using iBeacon](https://developer.apple.com/documentation/corelocation/determining_the_proximity_to_an_ibeacon) in iOS.
-Apple had a method didEnterRegion and didExitRegion delegate methods in Core Location
-package to handle such a scenario better.
-For Android we are using ALTBeacon to achieve AppWakeup.
-
+In Android, we are using ALTBeacon to achieve AppWakeup.
 
 <br> 
 
@@ -257,61 +253,84 @@ For Android we are using ALTBeacon to achieve AppWakeup.
 
 1. Import MistSDK
 
-    _Swift_:
-    ```swift 
-    import MistSDK
+    _Java_:
+    ```java 
+    import com.mist.android.*; 
     ```
-    _Obj-c_:
-    ```objc
-    #import <MistSDK/MistSDK.h>
+    _Kotlin_:
+    ```kotlin
+    import com.mist.android.*
     ```
+    We can also import the specific classes when needed. 
 
-1. Create and Initialize the SDK with the access token that we get through token creation process.
-
-    _Swift_:
-    ```swift 
-    let indoorLocationManager = IndoorLocationManager.sharedInstance(MistConstants.mistAccessToken)
+    ```java 
+    import com.mist.android.IndoorLocationManager 
+    import com.mist.android.IndoorLocationCallback 
+    import com.mist.android.MapsListCallback 
+    import com.mist.android.ZoneCallback 
+    import com.mist.android.VirtualBeaconCallback 
+    import com.mist.android.ClientInformationCallback 
     ```
-    _Obj-c_:
-    ```objc
-    self.indoorLocationManager = [IndoorLocationManager sharedInstance: @"<AccessToken>"];
-
-    ```
-
-1. Start Listening to the beacons which are relevant to organization.
-
-4. Assign an IndoorLocationDelegate.
     
-    _Swift_:
-    ```swift 
-    indoorLocationManager?.start (with: self)
+2. Create and Initialize the SDK with the access token that we get through token creation process.
+
+    _Java_:
+    ```java 
+    private IndoorLocationManager indoorLocationManager; 
+    //in between statements 
+    indoorLocationManager = IndoorLocationManager.getInstance(this, "Access Token>"); 
     ```
-    _Obj-c_:
-    ```objc
-    [_indoorLocationManager startWithIndoorLocationDelegate:self];
-
+    _Kotlin_:
+    ```kotlin
+    private var indoorLocationManager : IndoorLocationManager = IndoorLocationManager.getInstance(this,"<Access Token>") 
+    ```
+3. Implement the current class with the  IndoorLocationCallback interface. 
+    _Java_:
+    ```java 
+    public class MistSdkManager implements IndoorLocationCallback{
+       // stmts
+    }  
+    ```
+    _Kotlin_:
+    ```kotlin
+    public class MistSdkManager: IndoorLocationCallback{
+      //stmts
+    } 
+    ```
+4. And override all the required methods as stated in the IndoorLocationCallback so that the app will compile without any issues. 
+5. Start Listening to the beacons which are relevant to organization along with the IndoorLocationCallback. 
+    _Java_:
+    ```java 
+    indoorLocationManager.start(this);  
+    ```
+    _Kotlin_:
+    ```kotlin
+    indoorLocationManager.start(this) 
     ```
 
-5. Once we have done all the steps, we will be able to get all the required parameters in the respective delegate methods.
+6. Once we have taken all the above steps, we will be able to get all the required information in the respective Callbacks. 
 
-6. There are roughly around five delegates available, and they are 
+7. There are roughly around five callbacks available, and they are  
     <ol type ="a">
-        <li>IndoorLocationDelegate.</li>
-        <li>ZonesDelegate.</li>
-        <li>MapsListDelegate.</li>
-        <li>VirtualBeaconsDelegate.</li>
-        <li>ClientInformationDelegate.</li>
+        <li>IndoorLocationCallback.</li>
+        <li>ZoneCallback.</li>
+        <li>MapsListCallback.</li>
+        <li>VirtualBeaconCallback.</li>
+        <li>ClientInformationCallback.</li>
     </ol>
     <br><br>
+8. Let's go through all of the callbacks in detail.
 
-#### IndoorLocationDelegate
+#### IndoorLocationCallback
 <u> Required methods to be overridden. </u>
 
-1. ```swift
-    func didUpdateRelativeLocation(_ relativeLocation: MistPoint!) -> Void
+1. ```kotlin
+    void onRelativeLocationUpdated(MistPoint relativeLocation); 
+    void onMapUpdated(MistMap map); 
+    void onError(ErrorType errorType, String errorMessage); 
     ```
-1. ```swift
-    func didReceivedOrgInfo(withTokenName tokenName: String!, andOrgID orgID: String!) -> Void 
+1. ```kotlin
+    default void onReceivedOrgInfo(String tokenName, String orgID) 
     ```
 
 <u>didUpdateRelativeLocation</u>
