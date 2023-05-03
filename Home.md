@@ -557,7 +557,7 @@ override fun onReceivedOrgInfo(tokenName: String?, orgID: String?) {
 } 
 ```
 
-##### <u>ZonesDelegate.</u>
+##### <u>ZoneCallback.</u>
 
 As we already went through, a zone is a custom area defined on the Mist map to get the notification to provide vicinity related information to your customer. And this callback will get triggered when a device enters/exits the defined zone area in the Mist portal.  
 
@@ -943,7 +943,7 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
 
 * This method saves the client information to the mist server - (client is the current user in the session).   
 * The user can send his name to server via this method, SDK will invoke the API update the username to the server. After this process we can easily find the user in the map via this name.   
-* It takes the username and the ClientInformationCallback as a parameter. And it doesn’t return anything. Since this is an asynchronous function, we deal with delegate pattern to get a response from this method.  
+* It takes the username and the ClientInformationCallback as a parameter. And it doesn’t return anything. Since this is an asynchronous function, we use ClientInformationCallback to get result from server.
 * Usage: 
 
 - Java:
@@ -975,7 +975,7 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
     indoorLocationManager.getClientInformation(this)
     ```
 
-## ClientInformationDelegate.
+## ClientInformationCallback.
 
 1. -(void) onSuccess:(NSString*) clientName;
 2. -(void) onError:(ErrorType )errorType andMessage:(NSString*) errorMessage;
