@@ -513,51 +513,21 @@ This method will get called if the SDK faces any error rather than getting any p
 
 <u>Example:</u>
 
-_Swift_:
-```swift 
-    func didErrorOccur(with errorType: ErrorType, andMessage errorMessage: String!) {
-        switch errorType{
-            case .noResponse:
-            // Handle noResponse Error
-            case .responseParseError:
-            // Handle responseParseError Error
-            case .noBeaconsDetected:
-            // Handle noBeaconsDetected Error
-            case .noConnectionToCloud:
-            // Handle noConnectionToCloud Error
-            case .noDataConnection:
-            // Handle noDataConnection Error
-            case .authFailure:
-            // Handle authFailure Error
-            case .serverOverloaded:
-            // Handle serverOverloaded Error
-            case .sdkNotStarted:
-            // Handle sdkNotStarted Error
-        } 
-}
+_Java_:
+```java
+@Override 
+public void onError(ErrorType errorType, String errorMessage) { 
+  // Handle the Error cases here 
+   Log.d("", "Error Type" + errorType.toString()+ "And Error message is :" + errorMessage); 
+} 
 ```
-_Obj-c_:
-```objc
-    (void)didErrorOccurWithType:(ErrorType)errorType andMessage:(NSString *)errorMessage{
-        switch (errorType) {
-            case ErrorTypeNoResponse:
-            // handle ErrorTypeNoResponse break;
-            case ErrorTypeResponseParseError:
-            // handle ErrorTypeResponseParseError break;
-            case ErrorTypeNoBeaconsDetected:
-            // handle ErrorTypeNoBeaconsDetected break;
-            case ErrorTypeNoConnectionToCloud:
-            // handle ErrorTypeNoConnectionToCloud break;
-            case ErrorTypeNoDataConnection:
-            // handle ErrorTypeNoDataConnection break;
-            case ErrorTypeAuthFailure:
-            // handle ErrorTypeAuthFailure break;
-            case ErrorTypeServerOverloaded:
-            // handle ErrorTypeServerOverloaded break;
-            case ErrorTypeSDKNotStarted:
-            // handle ErrorTypeSDKNotStarted break;
-        } 
-    }
+_Kotlin_:
+
+```kotlin
+override fun onError(errorType: ErrorType?, errorMessage: String?) { 
+   // Handle the Error cases here 
+   Log.d("", "Error Type" + errorType.toString() + "And Error message is :" + errorMessage) 
+} 
 ```
 
 <u>didReceivedOrgInfo</u>
@@ -569,222 +539,253 @@ It will give is the following values
 
 <u>Example:</u>
 
-_Swift_:
-```swift 
-    func didReceivedOrgInfo(withTokenName tokenName: String!, andOrgID orgID: String!) { 
-        self.tokenName = tokenName
-        self.orgID = orgID
-    }
-```
-_Obj-c_:
-```objc
-    (void)didReceivedOrgInfoWithTokenName:(NSString *)tokenName andOrgID:(NSString *)orgID{
-        _orgID = orgID;
-        _tokenName = tokenName; 
-    }
+_Java_:
 
+```java 
+@Override 
+public void onReceivedOrgInfo(String tokenName, String orgID) { 
+   IndoorLocationCallback.super.onReceivedOrgInfo(tokenName, orgID); 
+   Log.d("", "Token Name" + tokenName + "And Org ID :" + orgID); 
+} 
+```
+_Kotlin_:
+
+```kotlin
+override fun onReceivedOrgInfo(tokenName: String?, orgID: String?) { 
+   super.onReceivedOrgInfo(tokenName, orgID) 
+   Log.d("", "Token Name" + tokenName + "And Org ID :" + orgID) 
+} 
 ```
 
 ##### <u>ZonesDelegate.</u>
 
-As we already gone through, a zone is a custom area defined on the Mist map to get the notification to provide vicinity related information to your customer. And this delegate will get called when a device enters the defined zone area in the Mist portal.
-- ```swift 
-    func didEnter(_ mistZone: MistZone!) -> Void
+As we already went through, a zone is a custom area defined on the Mist map to get the notification to provide vicinity related information to your customer. And this callback will get triggered when a device enters/exits the defined zone area in the Mist portal.  
+
+- ```kotlin 
+    void didEnterZone(MistZone mistZone);
     ```
-- ```swift 
-    func didExitZone(_ mistZone: MistZone!) -> Void
+- ```kotlin 
+    void didExitZone(MistZone mistZone);
     ```
 
-<u>didEnter(_ mistZone: MistZone)</u>
+<u>didEnterZone</u>
 
-This delegate method will get called when the app enters our monitoring region -
-(the area where we implemented our Mist System).
+This callback will be triggered when the app enters our monitoring region - (The area we marked as a zone in our MistMap)
 
 <u>Example:</u>
-
-_Swift_:
-```swift 
-     func didEnter(_ mistZone: MistZone!) { 
-        print("Entered into MistZone \(mistZone)")
-    }
+_Java_:
+```java 
+@Override
+public void didEnterZone(MistZone mistZone) {
+   Log.d("", "region" + mistZone.toString());
+}
 ```
-_Obj-c_:
-```objc
-    (void)didEnterZone:(MistZone *)mistZone{
-        printf("Entered into the zone %s", mistZone.debugDescription);
-    }
+_Kotlin_:
+```kotlin
+override fun didEnterZone(mistZone: MistZone?) {
+   Log.d("", "region" + mistZone.toString())
+}
 ```
 
 <u>didExitZone(_ mistZone: MistZone)</u>
 
-This delegate method will get called when the app exits from our monitoring region - (the area where we implemented our Mist System).
+This callback will be triggered when the app exits from our monitoring region - (The area we marked as a zone in our MistMap)
 Both above methods give us a __mistZone__ object of type __MistZone.__
 
 <u>Example:</u>
 
-_Swift_:
-```swift 
-    func didExitZone(_ mistZone: MistZone!) { 
-        print("Exit from MistZone \(mistZone)")
-    }
+_Java_:
+```java 
+@Override
+public void didExitZone(MistZone mistZone) {
+   Log.d("", "region" + mistZone.toString());
+}
 ```
-_Obj-c_:
-```objc
-    (void)didExitZone:(MistZone *)mistZone{
-        printf("Exit from the zone %s", mistZone.debugDescription);
-    }
+_Kotlin_:
+```kotlin
+override fun didExitZone(mistZone: MistZone?) {
+   Log.d("", "region" + mistZone.toString())
+}
 ```
 
-> Note: Both methods are optional in this protocol- means that no need to override if any class conforming to ZonesDelegate but if we want to have a better experience, use this delegate as much effective as possible.
+> Note: Both methods are optional methods- means that no need to override if any class conforming to ZoneCallback.
 
 <br>
 
 ><center> MistZone </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-name | String | Name of the Zone.
-userID | String | Name of the Zone.
-orgID, siteID | String | They are just an identifier of the organization and a site where mist is implemented.
-zoneID | String | Unique Identifier for the zone.
-sinceTime | String | It tells from what time user is inside the zone.
-sinceTimeEpoch | long | It tells and gives the timer, and it says how long the device is active in a zone.
-sessionID | String | SDK Maintains a session in backend. And this id indicates the session of the current device inside the zone.
-zonePosition | ZonePosition | It gives the spatial coordinates of Three-dimensional plane
-
+| Name           | Data Type    | Description                                        |
+| -------------- | ------------ | -------------------------------------------------- |
+| timestamp      | String       | The timestamp of the zone event                    |
+| origin         | Integer      | The origin of the zone event                       |
+| level          | Integer      | The level of the zone event                        |
+| recipient      | String       | The recipient of the zone event                    |
+| recipientID    | Object       | The ID of the recipient of the zone event          |
+| name           | String       | The name of the zone event                         |
+| userID         | String       | The user ID associated with the zone event         |
+| orgID          | String       | The organization ID associated with the zone event |
+| siteID         | String       | The site ID associated with the zone event         |
+| mapID          | String       | The map ID associated with the zone event          |
+| clientType     | String       | The client type associated with the zone event     |
+| isRandom       | Boolean      | Whether the zone event is random or not            |
+| zoneID         | String       | The zone ID associated with the zone event         |
+| zonePosition   | ZonePosition | The position of the zone                           |
+| trigger        | String       | The trigger associated with the zone event         |
+| time           | String       | The time of the zone event                         |
+| sinceTime      | String       | The time since the zone event                      |
+| timeEpoch      | Integer      | The epoch time of the zone event                   |
+| sinceTimeEpoch | Integer      | The epoch time since the zone event                |
+| sessionID      | String       | The session ID associated with the zone event      |
+| duration       | Integer      | The duration of the zone event                     |
 <br>
 
 
 ><center> ZonePosition </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-x | double | Spatial coordinate X
-y | double | Spatial coordinate Y
-z | double | Spatial coordinate Z
+| Name | Data Type | Description                           |
+| ---- | --------- | ------------------------------------- |
+| x    | Double    | The x coordinate of the zone position |
+| y    | Double    | The y coordinate of the zone position |
+| z    | Double    | The z coordinate of the zone position |
 
-<u>MapsListDelegate.</u>
 
-```swift
-func didReceiveAllMaps(_ maps: [MistMap]!) -> Void.
+<u>MapsListCallback.</u>
+
+```kotlin
+void didReceivedAllMaps(ArrayList<MistMap> mistMaps);
 ```
-1. This delegate will give us maps for all sites in the entire organization. It gives us the __array of maps__ which is supposed to be of __MistMap__ type (properties were explained in detail – didUpdate(_map) delegate explanation.).
-2. And it is a mandatory method to be overridden, if the class wants to conform this __MapsListDelegate__ protocol.
+1. This callback will give us maps for all sites in the entire organization. It gives us the __array of maps__ which is supposed to be of __MistMap__ type (properties were explained in detail – onMapUpdated callback explanation.).
+2. And it is a mandatory method to be overridden, if the class wants to conform __MapsListCallback__.
 
 <u>Example:</u>
 
-_Swift_:
-```swift 
-    func didReceiveAllMaps(_ maps: [MistMap]!) { 
-        self.mapList = maps
-    }
+_Java_:
+```java 
+@Override
+public void didReceivedAllMaps(ArrayList<MistMap> mistMaps) {
+   this.availableMaps = mistMaps;
+}
+
 ```
-_Obj-c_:
-```objc
-    (void)didReceiveAllMaps:(NSArray<MistMap *> *)maps{ 
-        _mapList = maps;
-    }
+_Kotlin_:
+```kotlin
+override fun didReceivedAllMaps(mistMaps: ArrayList<MistMap>?) {
+   this.availableMaps = mistMaps
+}
 ```
 
-<u>VirtualBeaconsDelegate.</u>
-As we already know, vBeacon can provide proximity related information and the good thing is you can move these vBeacon wherever we want to place them in your floorplan and never have to worry about any battery or relocation problems. And it will work as exactly same as physical beacon.
+<u>VirtualBeaconCallback.</u>
+As we already know, vBeacon  can provide proximity related information and the good thing is you can move these vBeacon wherever we want to place them in your floorplan and never have to worry about any battery or relocation problems. And it will work as exactly same as physical beacon. 
 
 <u>Required methods to be overridden.</u>
 
 1. didRangeVirtualBeacon
-    ```swift
-    func didRangeVirtualBeacon(_ mistVirtualBeacon: MistVirtualBeacon!) -> Void
+    ```kotlin
+    void didRangeVirtualBeacon (MistVirtualBeacon mistVirtualBeacon);
     ```
-    Using this delegate method, we can get the current ranging beacon, which is near to us.
+    Using this callback, we can get the current ranging beacon around us.
 
 <u>Example:</u>
 
-_Swift_:
-```swift 
-    func didRangeVirtualBeacon(_ mistVirtualBeacon: MistVirtualBeacon!) { 
-        self. rangingvBeacon = mistVirtualBeacon
-    }
+_Java_:
+```java 
+@Override
+public void didRangeVirtualBeacon(MistVirtualBeacon mistVirtualBeacon) {
+   Log.d("", "ranging beacon" + mistVirtualBeacon.toString());
+}
 ```
-_Obj-c_:
-```objc
-    (void)didRangeVirtualBeacon:(MistVirtualBeacon *)mistVirtualBeacon { _rangingvBeacon = mistVirtualBeacon;
-    }
+_Kotlin_:
+```kotlin
+   override fun didRangeVirtualBeacon(mistVirtualBeacon: MistVirtualBeacon?) {
+   Log.d("", "ranging beacon" + mistVirtualBeacon.toString())
+}
 ```
 
+<u>Optional method can be overridden on the need basis.</u>
 
-<u>Optional methods can be overridden on the need basis.</u>
-
-1.  didUpdateVirtualBeaconList
+1.  onVirtualBeaconListUpdated
 
     It will return all the available virtual beacons placed on the floorplan whenever its position and other details are changed from the Mist portal.
 
-    ```swift
-    func didUpdateVirtualBeaconList(_ mistVirtualBeacons: [MistVirtualBeacon]!) -> Void
+    ```kotlin
+    void onVirtualBeaconListUpdated(MistVirtualBeacon[] virtualBeacons);
     ```
 
 
 <u>Example:</u>
 
-_Swift_:
-```swift 
-    func didUpdateVirtualBeaconList(_ mistVirtualBeacons: [MistVirtualBeacon]!) { 
-        self.vBeaconList = mistVirtualBeacons
-    }
+_Java_:
+```java 
+@Override
+public void onVirtualBeaconListUpdated(MistVirtualBeacon[] virtualBeacons) {
+   this.availablevBeacons = virtualBeacons;
+}
 ```
-_Obj-c_:
-```objc
-    (void)didUpdateVirtualBeaconList:(NSArray<MistVirtualBeacon *> *)mistVirtualBeacons{ 
-        _vBeaconList = mistVirtualBeacons;
-    }
+_Kotlin_:
+```kotlin
+override fun onVirtualBeaconListUpdated(virtualBeacons: Array<out MistVirtualBeacon>?) {
+   this.availblevBeacons = virtualBeacons
+}
 ```
-
-
 It returns the object/ array of Objects of the type __MistVirtualBeacon.__
 
 <u>Properties of MistVirtualBeacon</u>
 
 ><center> MistVirtualBeacon </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-name | String | Name of the Virtual beacon
-orgID | String | Organization Identifier
-siteID | String | Site/ Venue id
-mapID | String | Floorplan id
-vbID | String | Unique Identifier of the Virtual beacon on Mist portal
-vbUUID | long | vBeacon UUID
-vbMajor | String | Major value of vBeaconsession of the current device inside the zone.
-vbMinor | long | Minor value of vBeacon
-position | BeaconPosition | It Mentions where exactly the vBeacon is positioned in floor plan.
-additionalInf | AdditionalInfo | Additional information on the vBeacons
-message | String | Any custom messages entered on mist portal.it will be Used for Notification purpose.
-power | long | It’s the power of the vBeacon, to increase the sensing strength. So that the device can sense the vBeacon in a specified distance.
-
-
+| Name           | Data Type      | Description                                               |
+| -------------- | -------------- | --------------------------------------------------------- |
+| orgID          | String         | ID of the organization where the virtual beacon belongs   |
+| siteID         | String         | ID of the site where the virtual beacon belongs           |
+| mapID          | String         | ID of the map where the virtual beacon is located         |
+| vbID           | String         | ID of the virtual beacon                                  |
+| vbUUID         | String         | UUID of the virtual beacon                                |
+| vbMajor        | Long           | Major value of the virtual beacon                         |
+| vbMinor        | Long           | Minor value of the virtual beacon                         |
+| power          | String         | Power status of the virtual beacon                        |
+| power_mode     | String         | Power mode of the virtual beacon                          |
+| message        | String         | Message associated with the virtual beacon                |
+| created_time   | Long           | Timestamp when the virtual beacon was created             |
+| modified_time  | Long           | Timestamp when the virtual beacon was last modified       |
+| tag_id         | String         | Tag ID associated with the virtual beacon                 |
+| name           | String         | Name of the virtual beacon                                |
+| url            | String         | URL associated with the virtual beacon                    |
+| position       | BeaconPosition | Position of the virtual beacon in 3D space                |
+| additionalInfo | AdditionalInfo | Additional information associated with the virtual beacon |
 <br>
 
 ><center> BeaconPosition </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-x | double | Spatial coordinate X of vBeacon.
-y | double | Spatial coordinate Y of vBeacon.
-z | double | Spatial coordinate Z of vBeacon.
-
+| Name | Data Type | Description                                 |
+| ---- | --------- | ------------------------------------------- |
+| x    | Double    | X-coordinate of the virtual beacon position |
+| y    | Double    | Y-coordinate of the virtual beacon position |
+| z    | Double    | Z-coordinate of the virtual beacon position |
 <br>
 
 ><center> AdditionalInfo </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-| proximity | String | Proximity of the device with vBeacon, like:<br>1. immediate <br>2. near<br>3. far<br>4. unknown  
-| distance | double | It tells how much distance a device from the vBeacon.
-rssi | double | Signal strength
-orientation | long | Orientation of device towards the vBeacon
-direction | String | Direction towards the vBeacon
-
-
+| Name        | Data Type | Description                                                               |
+| ----------- | --------- | ------------------------------------------------------------------------- |
+| userID      | String    | ID of the user associated with the virtual beacon                         |
+| clientType  | String    | Type of the client device used to detect the virtual beacon               |
+| isRandom    | Boolean   | Flag indicating if the virtual beacon was detected randomly               |
+| proximity   | String    | Proximity status of the virtual beacon                                    |
+| distance    | Double    | Distance of the virtual beacon from the client device                     |
+| rssi        | Double    | Received Signal Strength Indication of the virtual beacon                 |
+| timestamp   | String    | Timestamp when the virtual beacon was detected                            |
+| orientation | Long      | Orientation of the client device when the virtual beacon was detected     |
+| direction   | String    | Direction of the client device when the virtual beacon was detected       |
+| timeEpoch   | Long      | Epoch time when the virtual beacon was detected                           |
+| timezone    | String    | Timezone of the client device when the virtual beacon was detected        |
+| tzoffset    | Long      | Timezone offset of the client device when the virtual beacon was detected |
+| origin      | Long      | Origin ID of the virtual beacon                                           |
+| level       | Long      | Level ID of the virtual beacon                                            |
+| recipient   | String    | Recipient of the virtual beacon message                                   |
+| recipientID | Object    | ID of the recipient of the virtual beacon message                         |
 <br>
 
 
 7. And finally, we simply call the stop function in the indoor Location manager to stop the SDK.
-    a. Swift: IndoorLocationManager?.stop ()
-    b. Obj-c:[_indoorLocationManager stop];
+    a. _Java_: `indoorLocationManager.stop();`
+
+    b. _Kotlin_: `indoorLocationManager.stop()`
+
 
 
 
