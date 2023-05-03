@@ -4,7 +4,7 @@
 1. [Introduction](#Introduction)   
 2. [System requirements](#system-requirements)   
 3. [Installation](#installation)
-    - [Installation using Maven Central](#installation-using-cocoa-pods)  
+    - [Installation using Maven Central](#installation-using-maven-central)  
     - [Installation - Manually using framework](#installation---manually-using-framework)
 4. [Concepts](#concepts)
     1. [App Permissions](#app-permissions)
@@ -64,8 +64,16 @@ MistSDK employs a dead reckoning technique to compute the user's current locatio
 
 # Installation 
 ## Installation using Maven Central        
-To get started with maven central go to settings.gradle and in plugin management update
-    ```maven { url "https://mvnrepository.com/artifact/com.mist/core-sdk-beta" }```
+To get started with maven central go to settings.gradle and in plugin management, update
+  
+```groovy
+pluginManagement { 
+   repositories { 
+      --- 
+     maven { url "https://mvnrepository.com/artifact/com.mist/core-sdk-beta" } 
+   } 
+} 
+```
 
 1. Open the terminal and change directory to your project folder, and create and initialize Podfile using the commands below.  
 
