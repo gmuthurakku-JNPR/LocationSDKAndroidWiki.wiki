@@ -842,7 +842,7 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
     ```kotlin
     indoorLocationManager.stop()
     ```
-## 4. setVirtualBeaconCallback
+## 3. setVirtualBeaconCallback
 * It helps us to set VirtualBeacon callback support to our class.. 
 * the class using this method should implement the VirtualBeaconCallback
 * Usage:
@@ -855,7 +855,7 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
     indoorLocationManager.setVirtualBeaconCallback(this)
     ```
 
-## 5. setZoneCallback
+## 4. setZoneCallback
 * It helps us to set Zone callback support to our class.. 
 * the class using this method should implement the ZoneCallback
 * Usage:
@@ -868,7 +868,7 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
     ```kotlin
     indoorLocationManager.setZoneCallback(this)
     ```
-## 6. setMapListCallback
+## 5. setMapListCallback
 * It helps us to set MapListcallback support to our class.. 
 * the class using this method should implement the setMapsListCallback
 * Usage:
@@ -881,7 +881,7 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
     ```kotlin
     indoorLocationManager.setMapsListCallback(this)
 
-## 7 - getWayfindingPathTo.
+## 6 - getWayfindingPathTo.
 
 <ol type="a">
     <li>This method will return a list of nodes to be traversed when we want to draw the path towards the destination. </li>
@@ -901,7 +901,7 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
    var nodes = indoorLocationManager.getWayFindingPathTo(Position(10.0,10.0))
     ```
 
-## 8 - GetMistUUID.
+## 7 - GetMistUUID.
 
 * MistUUID is the unique user id provided to the user who is in the session actively.  
 * This method will give us the current Mist User UUID from the server.  
@@ -922,7 +922,7 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
    var uniqueUserID = IndoorLocationManager.getMistUUID(this)
     ```
 
-## 9 - clearMistUUID.
+## 8 - clearMistUUID.
 
 * If the user wants to remove the user reference id for some reason, they can use clearMistUUI() method.  
 * It will clear the current session of the user from backend. And the user can call getMistUUID() again if he wishes to create and get a new id for the current user.  
@@ -938,7 +938,7 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
     IndoorLocationManager.clearSavedUUID(this)
     ```
 
-## 10 - saveClientInformation.
+## 9 - saveClientInformation.
 
 * This method saves the client information to the mist server - (client is the current user in the session).   
 * The user can send his name to server via this method, SDK will invoke the API update the username to the server. After this process we can easily find the user in the map via this name.   
@@ -957,7 +957,7 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
 <li> And the result will be returned in ClientInformationCallback.</li>
 </ol>
 
-## 7 - getClientInformation.
+## 10 - getClientInformation.
 
 <ol type="a">
     <li>It fetches the client information from the server and returns to the application in the form of **ClientInformationCallback** </li>
