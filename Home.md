@@ -828,27 +828,63 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
 
 <ol type="a">
     <li>This method will stop MistSDK.</li>
-    <li>This is also the instance method, so invocation should be via instance of class only.</li> 
-    <li> It doesn’t take any arguments and won’t return anything. </li> 
+    <li> It doesn’t take any arguments and return void </li> 
     <li>Usage:</li>
 </ol>
 <br> 
 
 
-- Swift:
-    ```swift
-    indoorLocationManager?.stop()
+- Java:
+    ```Java
+    indoorLocationManager.stop();
     ```
-- Obj-C:
-    ```obj-c
-    [_indoorLocationManager stop];
+- Kotlin:
+    ```kotlin
+    indoorLocationManager.stop()
+    ```
+## 4. setVirtualBeaconCallback
+* It helps us to set VirtualBeacon callback support to our class.. 
+* the class using this method should implement the VirtualBeaconCallback
+* Usage:
+- Java:
+    ```Java
+    indoorLocationManager.setVirtualBeaconCallback(this);
+    ```
+- Kotlin:
+    ```kotlin
+    indoorLocationManager.setVirtualBeaconCallback(this)
     ```
 
-## 3 - getWayfindingPathTo.
+## 5. setZoneCallback
+* It helps us to set Zone callback support to our class.. 
+* the class using this method should implement the ZoneCallback
+* Usage:
+
+- Java:
+    ```Java
+    indoorLocationManager.setZoneCallback(this);
+    ```
+- Kotlin:
+    ```kotlin
+    indoorLocationManager.setZoneCallback(this)
+    ```
+## 6. setMapListCallback
+* It helps us to set MapListcallback support to our class.. 
+* the class using this method should implement the setMapsListCallback
+* Usage:
+
+- Java:
+    ```Java
+    indoorLocationManager.setMapsListCallback(this);
+    ```
+- Kotlin:
+    ```kotlin
+    indoorLocationManager.setMapsListCallback(this)
+
+## 7 - getWayfindingPathTo.
 
 <ol type="a">
-    <li>This method will return a list of nodes to be traversed when we want to draw the path towards the destination.</li>
-    <li>This is also the instance method, so invocation should be via instance of class only.</li> 
+    <li>This method will return a list of nodes to be traversed when we want to draw the path towards the destination. </li>
     <li>We should pass the destination - (an object of type Position) as an argument.</li> 
     <li>It will return a sequence of nodes to be traversed in an array format of type <b>[Node]</b>.</li>
     <li>Usage:</li>
@@ -856,95 +892,86 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
 <br> 
 
 
-- Swift:
-    ```swift
-    let nodes = indoorLocationManager?.getWayfindingPath(to: Position.init(makeX: 10, y: 10))
+- Java:
+    ```java
+    List<Node> nodes = indoorLocationManager.getWayFindingPathTo(new Position(10,10));
     ```
-- Obj-C:
-    ```obj-c
-    NSArray *nodes = [_indoorLocationManager getWayfindingPathTo:[Position positionMakeX:10 Y: 10]];
+- Kotlin:
+    ```kotlin
+   var nodes = indoorLocationManager.getWayFindingPathTo(Position(10.0,10.0))
     ```
 
-## 4 - GetMistUUID.
+## 8 - GetMistUUID.
 
-<ol type="a">
-    <li><b>MistUUID</b>is the unique user id provided to the user who is in the session actively.</li>
-    <li>This method will give us the current Mist User UUID from the server.</li> 
-    <li>This is a class method, so invocation should be via Name of the class. It's like invoking a static method with a reference of a class Name.</li> 
-    <li>It doesn’t take any arguments. <b>[Node]</b>.</li>
-    <li>It returns the unique identifier of type <b>NSUUID</b> to the caller function.
-    <li>Usage:</li>
-</ol>
+* MistUUID is the unique user id provided to the user who is in the session actively.  
+* This method will give us the current Mist User UUID from the server.  
+* This is a class method, so invocation should be via Name of the class. It's like invoking a static method with a reference to a class Name.  
+* It doesn’t take any arguments.  
+* It returns the unique identifier of type NSUUID to the caller function.
+* Usage
+
 <br> 
 
 
-- Swift:
-    ```swift
-    let userUniqueID = IndoorLocationManager.getMistUUID()
+- Java:
+    ```java
+    String uniqueUserID = IndoorLocationManager.getMistUUID(this);
     ```
-- Obj-C:
-    ```obj-c
-    NSUUID *userUniqueID = [IndoorLocationManager getMistUUID];
-    ```
-
-## 5 - clearMistUUID.
-
-<ol type="a">
-    <li>If the user wants to remove the user reference id for some reason, they can use <b>clearMistUUI()</b> method.</li>
-    <li>It will clear the current session of the user from backend. And the user can call <b>getMistUUID()</b>again if he wishes to create and get a new id for the current user.</li> 
-    <li>It doesn’t take any arguments.</li> 
-    <li>Usage:</li>
-</ol>
-<br> 
-
-
-- Swift:
-    ```swift
-    IndoorLocationManager.clearMistUUID()
-    ```
-- Obj-C:
-    ```obj-c
-    [IndoorLocationManager clearMistUUID];
+- Kotlin:
+    ```kotlin
+   var uniqueUserID = IndoorLocationManager.getMistUUID(this)
     ```
 
-## 6 - saveClientInformation.
+## 9 - clearMistUUID.
 
-<ol type="a">
-    <li>This method saves the client information to the mist server - (client is the current user in the session).</li>
-    <li>The user can send his name to server via this method, SDK will invoke the API update the username to server. After this process we can easily find the user in the map via this name.</li> 
-    <li>It takes the username and the <b>ClientInformationDelegate</b> as a parameter. And it doesn’t return anything. Since this is an asynchronous function, we deal with delegate pattern to get a response from this method.</li> 
-    <li>Usage:</li>
-</ol>
-<br> 
+* If the user wants to remove the user reference id for some reason, they can use clearMistUUI() method.  
+* It will clear the current session of the user from backend. And the user can call getMistUUID() again if he wishes to create and get a new id for the current user.  
+* It doesn’t take any arguments.  
+* Usage:  
 
+- Java:
+    ```java
+    IndoorLocationManager.clearSavedUUID(this);
+    ```
+- Kotlin:
+    ```kotlin
+    IndoorLocationManager.clearSavedUUID(this)
+    ```
 
-- Swift:
-    ```swift
+## 10 - saveClientInformation.
+
+* This method saves the client information to the mist server - (client is the current user in the session).   
+* The user can send his name to server via this method, SDK will invoke the API update the username to the server. After this process we can easily find the user in the map via this name.   
+* It takes the username and the ClientInformationCallback as a parameter. And it doesn’t return anything. Since this is an asynchronous function, we deal with delegate pattern to get a response from this method.  
+* Usage: 
+
+- Java:
+    ```java
     indoorLocationManager?.saveClientInformation(" <username> ", with: self)
     ```
-- Obj-C:
-    ```obj-c
-    [_indoorLocationManager saveClientInformation:"<username>" withDelegate:self]
+- Kotlin:
+    ```Kotlin
+    indoorLocationManager?.saveClientInformation(" <username> ", with: self)
     ```
 <ol type="a" start="6">
-<li> And the result will be returned in the call backs of ClientInformationDelegate.</li>
+<li> And the result will be returned in ClientInformationCallback.</li>
 </ol>
 
-## 7 - getClientInformationwithDelegate.
+## 7 - getClientInformation.
 
 <ol type="a">
-    <li>It fetches the client information from the server and returns to the application in the form of <b>ClientInformationDelegate</b></li>
+    <li>It fetches the client information from the server and returns to the application in the form of **ClientInformationCallback** </li>
     <li>Usage:</li>
 </ol>
 <br> 
 
-- Swift:
-    ```swift
-    indoorLocationManager?.getClientInformationwithDelegate(self)
+- Java:
+    ```java
+    indoorLocationManager.getClientInformation(this);
     ```
-- Obj-C:
-    ```obj-c
-    [self.indoorLocationManager getClientInformationwithDelegate:self];
+- Kotlin:
+    ```kotlin
+    indoorLocationManager.getClientInformation(this)
     ```
 
 ## ClientInformationDelegate.
@@ -958,17 +985,18 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
 1. It will be triggered upon the success of the Updating process.
 2. It will give us the updated clientName. 
 
-- Swift:
-    ```swift
-    func onSuccess(_ clientName: String!) { 
-        print(clientName ?? "")
+- Java:
+    ```java
+    @Override
+    public void onSuccess(String clientName) {
+       Log.d("", "Client Name "+clientName);
     }
     ```
-- Obj-C:
-    ```obj-c
-     -(void)onSuccess:(NSString *)clientName { 
-        NSLog(@"client name %@", clientName);
-    }
+- Kotlin:
+    ```kotlin
+    override fun onSuccess(clientName: String?) {
+      Log.d("", "Client Name $clientName")
+}
     ```
 
 <u>OnError</u>
@@ -978,18 +1006,21 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
 2. and it will help us by giving two values
     - errorMessage of type __NSString__,
     - errorType of type __ErrorType__ Enum.
-    - (For error type, please go through the list of errors mentioned in the table at the __didErrorOccur__ section in IndoorLocationDelegate.)
+    - (For error type, please go through the list of errors mentioned in the table at the __onError__ section in IndoorLocationCallback.)
 
-- Swift:
-    ```swift
-    func onError(_ errorType: ErrorType, andMessage errorMessage: String!) { 
-        //handleErrorCases, for more go through didErrorOccur section in IndoorLocationDelegate
-    }   
-    ```
-- Obj-C:
-    ```obj-c
-    -(void)onError:(ErrorType)errorType andMessage:(NSString *)errorMessage { 
-        //handleErrorCases, for more go through didErrorOccur section in IndoorLocationDelegate
+- Java:
+   ```java
+   @Override
+   public void onError(ErrorType errorType, String errorMessage) {
+      // Handle the Error cases here
+       Log.d("", "Error Type" + errorType.toString()+ "And Error message is :" + errorMessage);
+   }
+   ```
+- Kotlin:
+    ```kotlin
+    override fun onError(errorType: ErrorType?, errorMessage: String?) {
+       // Handle the Error cases here
+       Log.d("", "Error Type" + errorType.toString() + "And Error message is :" + errorMessage)
     }
     ```
 
