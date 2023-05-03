@@ -326,12 +326,14 @@ In Android, we are using ALTBeacon to achieve AppWakeup.
 #### IndoorLocationCallback
 <u> Required methods to be overridden. </u>
 
-1. ```kotlin
+    ```kotlin
     void onRelativeLocationUpdated(MistPoint relativeLocation); 
     void onMapUpdated(MistMap map); 
     void onError(ErrorType errorType, String errorMessage); 
     ```
-1. ```kotlin
+<u>Optional method</u>
+
+    ```kotlin
     default void onReceivedOrgInfo(String tokenName, String orgID) 
     ```
 
@@ -341,35 +343,42 @@ This method is a part of  _IndoorLocationCallback_ and it is mandatory to be ove
 The main purpose of this method is to provide _relativeLocation_ of type _MistPoint_, which provides the detailed information about the current location of the device. 
 
 ><center> MistPoint </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-| x| double | It is a spatial coordinate x|
-| y | double | It is a spatial coordinate y.
-| lat | NSNumber | It mentions the current latitude of the device.
-| lon | NSNumber | It mentions the current longitude of the device.
-| hasMotion | bool | It tells us whether the device has a motion or not.
-| latency | double | It provides the delay in getting the data.
-| heading | NSNumber | It provides direction towards AP in degrees.
-| map | MistMap | It provides all the information related to MistMap.
+
+| Attribute    | Data Type    | Description                                          |
+| ------------ | ------------ | ---------------------------------------------------- |
+| x            | double       | X-coordinate of the MistPoint in the MistMap.        |
+| y            | double       | Y-coordinate of the MistPoint in the MistMap.        |
+| hasMotion    | boolean      | Indicates if the MistPoint has motion.               |
+| speed        | double       | Speed of the MistPoint.                              |
+| mstPointType | MSTPointType | Type of the MistPoint (Cloud, Device, or LastKnown). |
+| latency      | double       | Latency of the MistPoint.                            |
+| heading      | double       | Heading of the MistPoint.                            |
+| map          | MistMap      | The MistMap that the MistPoint belongs to.           |
+| lat          | double       | Latitude of the MistPoint in the real-world.         |
+| lon          | double       | Longitude of the MistPoint in the real-world.        |
 
 <u>Example:</u>
 
-_Swift_:
-```swift 
-func didUpdateRelativeLocation(_ relativeLocation: MistPoint!){ 
-    self.mistPoint = relativeLocation
-}
+_Java_:
+```java 
+@Override 
+public void onRelativeLocationUpdated(MistPoint relativeLocation) { 
+   Log.d("", "relativeLocation" + relativeLocation.toString()); 
+} 
 ```
-_Obj-c_:
-```objc
- (void)didUpdateRelativeLocation:(MistPoint *)relativeLocation { 
-    _mistPoint = relativeLocation;
-}
+_Kotlin_:
+```kotlin
+ override fun onRelativeLocationUpdated(relativeLocation: MistPoint?) { 
+   Log.d("", "relative location" + relativeLocation.toString()) 
+} 
 ```
 
-<u>didUpdate(_ map: MistMap).</u>
+<u>onMapUpdated.</u>
 
-It will be called once the map gets updated – which means that, if the device moves from one floor to another floor, there will be a change in the floor map. In such a scenario this callback will be triggered with an updated floor map.
+   <ul> It will be triggered in the following situations.
+       <li>initially when the mobile receives relativeLocation</li>
+       <li>And the current floor plan has been changes - (If user moves from one floor to another)</li>
+  </ul>
 It is also the required delegate method and should be overridden without fail.
 
 ><center> MistMap </center>
