@@ -320,25 +320,25 @@ In Android, we are using ALTBeacon to achieve AppWakeup.
         <li>VirtualBeaconCallback.</li>
         <li>ClientInformationCallback.</li>
     </ol>
-    <br><br>
+    
 8. Let's go through all of the callbacks in detail.
+<br><br>
 #### IndoorLocationCallback
 <u> Required methods to be overridden. </u>
 
-1. ```java
+1. ```kotlin
     void onRelativeLocationUpdated(MistPoint relativeLocation); 
     void onMapUpdated(MistMap map); 
     void onError(ErrorType errorType, String errorMessage); 
     ```
-1. ```java
+1. ```kotlin
     default void onReceivedOrgInfo(String tokenName, String orgID) 
     ```
 
-<u>didUpdateRelativeLocation</u>
+<u>onRelativeLocationUpdated</u>
 
-This delegate method is a part of __IndoorLocationDelegate__ which is very important to be overridden. So, the class whichever is trying to confirm __IndoorLocationDelegate__ should override this method.
-
-The main purpose of this method is to provide __relativeLocation__ of type __MistPoint__, which gives us detailed information about the current location of the device.
+This method is a part of  _IndoorLocationCallback_ and it is mandatory to be overridden. 
+The main purpose of this method is to provide _relativeLocation_ of type _MistPoint_, which provides the detailed information about the current location of the device. 
 
 ><center> MistPoint </center>
 | Property | Datatype | What it infers| 
