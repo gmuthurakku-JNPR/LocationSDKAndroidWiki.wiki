@@ -325,17 +325,14 @@ In Android, we are using ALTBeacon to achieve AppWakeup.
 <br><br>
 #### IndoorLocationCallback
 <u> Required methods to be overridden. </u>
-
-    ```kotlin
-    void onRelativeLocationUpdated(MistPoint relativeLocation); 
-    void onMapUpdated(MistMap map); 
-    void onError(ErrorType errorType, String errorMessage); 
-    ```
+      
+      void onRelativeLocationUpdated(MistPoint relativeLocation) 
+      void onMapUpdated(MistMap map)
+      void onError(ErrorType errorType, String errorMessage)
+  
 <u>Optional method</u>
-
-    ```kotlin
-    default void onReceivedOrgInfo(String tokenName, String orgID) 
-    ```
+      
+       default void onReceivedOrgInfo(String tokenName, String orgID)  
 
 <u>onRelativeLocationUpdated</u>
 
@@ -375,45 +372,123 @@ _Kotlin_:
 
 <u>onMapUpdated.</u>
 
-   <ul> It will be triggered in the following situations.
-       <li>initially when the mobile receives relativeLocation</li>
-       <li>And the current floor plan has been changes - (If user moves from one floor to another)</li>
+   <ul> 
+       <li>It will be triggered in the following situations.</li>
+       <ul>
+           <li>initially when the mobile receives relativeLocation</li>
+           <li>And the current floor plan has been changes - (If user moves from one floor to another)</li>
+       </ul>
+       <li>It is also the required method and should be overridden without fail.</li>
   </ul>
-It is also the required delegate method and should be overridden without fail.
 
 ><center> MistMap </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-name | String | It is the name of the map (Floor plan).
-Width, height | long | Width and height of the map.
-mapID | String | Unique identifier for the map.
-siteID | String | Site is a venue where our MistSDK is running – and this id refers to the unique identifier for the site.
-orgID | String | Organization ID.
-url | String | This is the url which contains the actual map.
-wayfindingPath | MistPath | It provides the path towards our goal destination.
+| Name                  | Data Type           | Description                                                       |
+| --------------------- | ------------------- | ----------------------------------------------------------------- |
+| name                  | String              | The name of the map.                                              |
+| type                  | String              | The type of the map.                                              |
+| width                 | Integer             | The width of the map.                                             |
+| height                | Integer             | The height of the map.                                            |
+| widthM                | Double              | The width of the map in meters.                                   |
+| heightM               | Double              | The height of the map in meters.                                  |
+| ppm                   | Double              | The number of pixels per meter.                                   |
+| id                    | String              | The unique ID of the map.                                         |
+| siteId                | String              | The ID of the site that the map belongs to.                       |
+| orgId                 | String              | The ID of the organization that the map belongs to.               |
+| createdTime           | Integer             | The timestamp of when the map was created.                        |
+| modifiedTime          | Integer             | The timestamp of when the map was last modified.                  |
+| url                   | String              | The URL of the map.                                               |
+| thumbnailUrl          | String              | The URL of the map's thumbnail image.                             |
+| orientation           | Integer             | The orientation of the map.                                       |
+| wayfinding            | Wayfinding          | The wayfinding information for the map.                           |
+| latLongBR             | LatLong             | The latitude and longitude of the bottom right corner of the map. |
+| latLongTL             | LatLong             | The latitude and longitude of the top left corner of the map.     |
+| wayfindingPath        | MistPath            | The path information for the map's wayfinding.                    |
+| sitesurveyPath        | ArrayList<MistPath> | The path information for the map's site survey.                   |
+| wallPath              | MistPath            | The path information for the map's wall.                          |
+| occupancyLimit        | long                | The occupancy limit for the map.                                  |
+| intendedCoverageAreas | List                | A list of the intended coverage areas for the map.                |
+| isLocked              | boolean             | Whether or not the map is locked.                                 |
 
 ><center> MistPath </center>
-| Property | Datatype | What it infers| 
-|--|---|-----|
-coordinate | String | It is spatial coordinate.
-name | String | Name of the route which is visible on the map
-mapID | String | Unique identifier for the map.
-nodes | list : PathNode | List of nodes to be traversed.
-pathID | String | Unique id for the path.
+| Name     | Data Type           | Description                                                                                                                                                              |
+| -------- | ------------------- | ---------------|
+| name     | String              | The name of the node.                                                                                                                                                    |
+| position | NodePosition        | The position of the node.                                                                                                                                                |
+| edges    | Map<String, String> | A map containing the edges of the node. The keys are the IDs of the nodes that are connected to this node, and the values are the IDs of the edges connecting the nodes. |
+><center> Wayfinding </center>
+| Name       | Data Type  | Description                            |
+| ---------- | ---------- | -------------------------------------- |
+| default    | String     | The default wayfinding method.         |
+| jibestream | Jibestream | The Jibestream wayfinding information. |
+| micello    | Micello    | The Micello wayfinding information.    |
+><center> Jibestream </center>
+| Name         | Data Type | Description                                                      |
+| ------------ | --------- | ---------------------------------------------------------------- |
+| venueId      | String    | The ID of the Jibestream venue.                                  |
+| mapId        | String    | The ID of the Jibestream map.                                    |
+| ppm          | String    | The number of pixels per meter for the Jibestream map.           |
+| clientId     | String    | The client ID for the Jibestream API.                            |
+| clientSecret | String    | The client secret for the Jibestream API.                        |
+| customerId   | String    | The customer ID for the Jibestream API.                          |
+| endpointUrl  | String    | The endpoint URL for the Jibestream API.                         |
+| mmpp         | String    | The mmpp value of the Jibestream map                             |
+| id           | String    | The unique identifier of the Jibestream wayfinding configuration |
+><center> Micello </center>
+| Name            | Data Type       | Description                                                            |
+| --------------- | --------------- | ---------------------------------------------------------------------- |
+| accountKey      | String          | The account key of the map                                             |
+| mapId           | String          | The ID of the map                                                      |
+| scaleRatio      | Double          | The scale ratio of the map                                             |
+| drawingId       | String          | The ID of the drawing in the map                                       |
+| geoId           | Object          | The ID of the geographical location in the drawing                     |
+| defaultLevelId  | String          | The ID of the default level in the map                                 |
+| cid             | String          | The ID of the category associated with the drawing                     |
+| did             | String          | The ID of the department associated with the drawing                   |
+| lid             | String          | The ID of the level associated with the drawing                        |
+| imageUrl        | String          | The URL of the image associated with the drawing                       |
+| zoomLevel       | Object          | The zoom level of the map                                              |
+| enablePOI       | Object          | Indicates if points of interest are enabled for the map                |
+| transformParams | TransformParams | The parameters used for transforming the map image to its correct size |
+><center> LatLong </center>
+| Name | Data Type | Description                       |
+| ---- | --------- | --------------------------------- |
+| lat  | Double    | The latitude value of a location  |
+| lng  | Double    | The longitude value of a location |
+><center> PathNode </center>
+| Name       | Data Type      | Description                              |
+| ---------- | -------------- | ---------------------------------------- |
+| coordinate | String         | The coordinate of the MistPath.          |
+| name       | String         | The name of the MistPath.                |
+| nodes      | List<PathNode> | The list of nodes that make up the path. |
+| pathID     | String         | The ID of the MistPath.                  |
+><center> NodePosition </center>
+| Name | Data Type | Description                            |
+| ---- | --------- | -------------------------------------- |
+| x    | double    | The X-coordinate of the node position. |
+| y    | double    | The Y-coordinate of the node position. |
+><center> TransformParams </center>
+| Name      | Data Type    | Description                                      |
+| --------- | ------------ | ------------------------------------------------ |
+| lid       | Integer      | Level ID                                         |
+| transform | List<Double> | List of transformation parameters                |
+| did       | Integer      | Drawing ID                                       |
+| mercToNat | List<Double> | List of mercator-to-native transformation values |
+| cid       | Integer      | Coordinate ID                                    |
 
 <u>Example:</u>
 
-_Swift_:
-```swift 
- func didUpdate(_ map: MistMap!) { 
-    self.mistMap = map
-}
+_Java_:
+```java 
+@Override 
+public void onMapUpdated(MistMap map) { 
+   Log.d("", "current map detail" + map.toString()); 
+} 
 ```
-_Obj-c_:
-```objc
- (void)didUpdateMap:(MistMap *)map { 
-    _mistMap = map;
-}
+_Kotlin_:
+```kotlin
+override fun onMapUpdated(map: MistMap?) { 
+   Log.d("", "current map detail" + map.toString()) 
+} 
 ```
 
 <u>didErrorOccur(_ withError:,withErrorMessgage).</u>
