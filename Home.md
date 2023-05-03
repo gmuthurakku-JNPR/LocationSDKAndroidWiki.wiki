@@ -285,6 +285,7 @@ In Android, we are using ALTBeacon to achieve AppWakeup.
     private var indoorLocationManager : IndoorLocationManager = IndoorLocationManager.getInstance(this,"<Access Token>") 
     ```
 3. Implement the current class with the  IndoorLocationCallback interface. 
+   
     _Java_:
     ```java 
     public class MistSdkManager implements IndoorLocationCallback{
@@ -299,6 +300,7 @@ In Android, we are using ALTBeacon to achieve AppWakeup.
     ```
 4. And override all the required methods as stated in the IndoorLocationCallback so that the app will compile without any issues. 
 5. Start Listening to the beacons which are relevant to organization along with the IndoorLocationCallback. 
+    
     _Java_:
     ```java 
     indoorLocationManager.start(this);  
@@ -320,16 +322,15 @@ In Android, we are using ALTBeacon to achieve AppWakeup.
     </ol>
     <br><br>
 8. Let's go through all of the callbacks in detail.
-
 #### IndoorLocationCallback
 <u> Required methods to be overridden. </u>
 
-1. ```kotlin
+1. ```java
     void onRelativeLocationUpdated(MistPoint relativeLocation); 
     void onMapUpdated(MistMap map); 
     void onError(ErrorType errorType, String errorMessage); 
     ```
-1. ```kotlin
+1. ```java
     default void onReceivedOrgInfo(String tokenName, String orgID) 
     ```
 
