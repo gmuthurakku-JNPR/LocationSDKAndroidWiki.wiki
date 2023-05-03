@@ -977,8 +977,8 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
 
 ## ClientInformationCallback.
 
-1. -(void) onSuccess:(NSString*) clientName;
-2. -(void) onError:(ErrorType )errorType andMessage:(NSString*) errorMessage;
+1. public void onSuccess(String clientName);
+2. public void onError(ErrorType errorType, String errorMessage);
 
 <u>OnSuccess</u>
 <br>
