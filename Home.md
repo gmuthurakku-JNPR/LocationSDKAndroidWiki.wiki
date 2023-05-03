@@ -23,7 +23,7 @@
 
 # Introduction
 
-The Indoor Location Service and Outdoor Location Service differ significantly. This is because most Outdoor Location Services rely on GPS and other Global Navigation Satellite Systems (GNSS), which are obstructed by buildings' roofs and walls. Consequently, GPS is not a suitable solution for our case study in terms of accuracy.
+The Indoor Location Service and Outdoor Location Service differ significantly. This is because most Outdoor Location Services rely on GPS and other Global Navigation Satellite Systems (GNSS), which are obstructed by buildings' roofs and walls in case of Indoor Location services. Consequently, GPS is not a suitable solution for our case study in terms of accuracy.
 To attain Indoor Location Services, we utilize MistSDK, which employs BLE technology for indoor positioning, wayfinding systems, proximity notification, and other functions.
 
 <u><b>MistSDKDR - Mist Software Development Kit Dead Reckoning.</u></b>
