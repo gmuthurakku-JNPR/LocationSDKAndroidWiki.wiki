@@ -996,7 +996,7 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
     ```kotlin
     override fun onSuccess(clientName: String?) {
       Log.d("", "Client Name $clientName")
-}
+    }
     ```
 
 <u>OnError</u>
