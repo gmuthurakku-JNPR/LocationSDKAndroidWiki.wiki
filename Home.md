@@ -673,6 +673,7 @@ override fun didReceivedAllMaps(mistMaps: ArrayList<MistMap>?) {
 ```
 
 <u>VirtualBeaconCallback.</u>
+
 As we already know, vBeacon  can provide proximity related information and the good thing is you can move these vBeacon wherever we want to place them in your floorplan and never have to worry about any battery or relocation problems. And it will work as exactly same as physical beacon. 
 
 <u>Required methods to be overridden.</u>
