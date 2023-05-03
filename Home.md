@@ -70,7 +70,7 @@ To get started with maven central go to settings.gradle and in plugin management
 pluginManagement { 
    repositories { 
       --- 
-     maven { url "https://mvnrepository.com/artifact/com.mist/core-sdk-beta" } 
+     mavenCentral()
    } 
 } 
 ```
