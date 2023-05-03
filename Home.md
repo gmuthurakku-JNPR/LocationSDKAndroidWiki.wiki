@@ -74,47 +74,11 @@ pluginManagement {
    } 
 } 
 ```
+and, Add the following to your app module build.gradle, this will take care of both Mist Core SDK and DR SDK.
 
-1. Open the terminal and change directory to your project folder, and create and initialize Podfile using the commands below.  
-
-    ```bash
-    $ cd ./project_folder_path
-    ```
-    - If pod not installed, run the below command
-        ```bash
-        $ sudo gem install cocoapods
-        ```
-2. Initilize project 
-    ```bash
-    $pod init
-    ```
-    - this will create a folder and required files in the project directory
-
-2. Open the Podfile created and add the package to the target section in the pod file.
-
-    ```pod
-    target 'MyApp' do
-    #Pods for MyApp
-        pod 'MistSDKDR', '2.0.5'
-    end
-    ```
-
-3. Go back to the terminal and Run the command in your project directory to complete the SDK installation with Cocoapods.
-    ```bash
-    $pod install
-    ```
-4. Open <<<em><b>projectname</b></em>>>.___xcworkspace___ and build. This way, you can get the benefit of the pod and its installed packages.        
-
-5. Add __import MistSDK__ in swift OR __#import <MistSDK/MistSDK.h>__ in Objective c to get started.
-
-
-> Note: Incase Mist SDK DR version is not compliant with bitcode. You need to set BitCode -> Enable = No in the build setting of your XCode Project.  
-
-##  Installation using Swift Package Manager
-
-We are currently in the phase to provide support for SPM and hoping to update SPM Support in upcoming releases. 
-
-
+```groovy
+implementation 'com.mist:core-sdk-beta:3.0.1'
+```
 ##  Installation - Manually using the framework
 
 * For the latest SDK version, download the [MistSDK.framework](https://github.com/mistsys/mist-vble-ios-sdk/releases)           
