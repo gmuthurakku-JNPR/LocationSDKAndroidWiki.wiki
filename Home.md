@@ -782,49 +782,46 @@ It returns the object/ array of Objects of the type __MistVirtualBeacon.__
 
 
 7. And finally, we simply call the stop function in the indoor Location manager to stop the SDK.
+    
     a. _Java_: `indoorLocationManager.stop();`
 
     b. _Kotlin_: `indoorLocationManager.stop()`
-
-
-
-
-
 <br>
-
 <br>
 
 
 # Methods Available in IndoorLocationManager
-1. -(void) startWithIndoorLocationDelegate: (id <IndoorLocationDelegate>) delegate;
-2. -(void) stop;
-3. -(NSArray*) getWayfindingPathTo:(Position*) destination;
-4. +(NSUUID *)getMistUUID;
-5. +(void)clearMistUUID;
-6. -(void)saveClientInformation:(NSString *)clientName withDelegate:
-(id<ClientInformationDelegate>)clientInformationDelegate;
-7. -(void)getClientInformationwithDelegate:(id<ClientInformationDelegate>)clientInformationDelegate;
+    1. public void start(IndoorLocationCallback indoorLocationCallback);
+    2. void stop();
+    3. void setVirtualBeaconCallback(VirtualBeaconCallback virtualBeaconCallback);
+    4. void setZoneCallback(ZoneCallback zoneCallback);
+    5. void setMapsListCallback(MapsListCallback mapCallback);
+    6. List<Node> getWayFindingPathTo(Position destination);
+    7. static String getMistUUID(Context context);
+    8. static void clearSavedUUID(Context context);
+    9. void saveClientInformation(String clientName, ClientInformationCallback clientInformationCallback);
+    10. void getClientInformation(ClientInformationCallback clientInformationCallback);
 
-## 1 - StartWithIndoorLocationDelegate
+## 1 -  start
 
 <ol type="a">
     <li> This method will start the MistSDK.</li>
-    <li>This is the instance method, means that it should only be invoked via object of the class</li> 
-    <li> It will take an indoorLocationDelegate as a parameter. So that we can be able to override the callbacks defined in indoorLocationDelegate protocol. </li> 
+    <li>It will take an indoorLocationCallback as a parameter.  </li> 
     <li> And it returns void.</li>
     <li>Usage:</li>
 </ol>
 <br> 
 
 
-- Swift:
-    ```swift
-    let indoorLocationManager = IndoorLocationManager.sharedInstance(MistConstants.mistAccessToken) indoorLocationManager?.start (with: self)
+- Java:
+    ```java
+    indoorLocationManager  = IndoorLocationManager.getInstance(this,"<Access Token>");
+    indoorLocationManager.start(this);
     ```
-- Obj-C:
-    ```obj-c
-    self.indoorLocationManager = [IndoorLocationManager sharedInstance: @"<AccessToken>"];
-    [_indoorLocationManager startWithIndoorLocationDelegate:self];
+- Kotlin:
+    ```kotlin
+    var indoorLocationManager : IndoorLocationManager = IndoorLocationManager.getInstance(this,"<Access Token>")
+    indoorLocationManager.start(this);
     ```
 
 ## 2 - Stop
